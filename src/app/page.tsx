@@ -9,7 +9,7 @@ import { createSearchEntry } from '@/lib/search';
 export const metadata = {
   title: '百人一首 100首 一覧',
   description:
-    '百人一首100首を、情景を味わいながら覚えるためのWebアプリ。番号順・決まり字・作者・テーマ・時代で並び替えできます。',
+    '百人一首100首を、情景を味わいながら覚えるためのWebアプリ。歌の背景や意味、朗詠、クイズを通して学べます。',
   alternates: { canonical: '/' },
 };
 
