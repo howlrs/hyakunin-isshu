@@ -14,6 +14,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
+          prefetch={false}
           className="rounded-full bg-shu px-6 py-2 font-sans text-washi transition hover:opacity-90"
         >
           100首の一覧へ

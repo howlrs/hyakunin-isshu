@@ -57,7 +57,7 @@ export default function AboutPage() {
       </section>
 
       <nav className="my-8">
-        <Link href="/" className="font-sans text-shu hover:underline">
+        <Link href="/" prefetch={false} className="font-sans text-shu hover:underline">
           ← 一覧へ戻る
         </Link>
       </nav>

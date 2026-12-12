@@ -312,6 +312,7 @@ function QuizRunner({
           )}
           <Link
             href="/"
+            prefetch={false}
             className="rounded-full border border-koshoku/40 px-6 py-2 font-sans text-sumi transition hover:border-shu hover:text-shu"
           >
             一覧へ戻る

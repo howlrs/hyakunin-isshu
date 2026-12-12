@@ -24,7 +24,7 @@ export default function QuizPage() {
     <main id="main-content" className="container mx-auto max-w-3xl px-4 py-8">
       <JsonLd data={ld} />
       <nav className="mb-6 font-sans text-sm">
-        <Link href="/" className="text-koshoku hover:text-shu hover:underline">
+        <Link href="/" prefetch={false} className="text-koshoku hover:text-shu hover:underline">
           ← 一覧へ戻る
         </Link>
       </nav>

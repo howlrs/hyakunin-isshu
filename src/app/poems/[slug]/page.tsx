@@ -85,7 +85,8 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
       <JsonLd data={articleLd} />
 
       <nav className="mb-6 font-sans text-sm">
-        <Link href="/" className="text-koshoku hover:text-shu hover:underline">
+        {/* 一覧は100首分のデータと主画像を持つため、各ページからの先読みはしない */}
+        <Link href="/" prefetch={false} className="text-koshoku hover:text-shu hover:underline">
           ← 一覧へ戻る
         </Link>
       </nav>
