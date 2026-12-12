@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { VoiceProvider } from '@/components/VoiceProvider';
 import { SiteFooter } from '@/components/SiteFooter';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hyakunin.howlrs.net'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: '百人一首暗記',
     template: '%s | 百人一首暗記',

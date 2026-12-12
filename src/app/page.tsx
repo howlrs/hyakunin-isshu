@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { KimariBadge } from '@/components/KimariBadge';
 import { PoemSearch } from '@/components/PoemSearch';
 import { createSearchEntry } from '@/lib/search';
+import { absoluteUrl } from '@/lib/site';
 
 export const metadata = {
   title: '百人一首 100首 一覧',
@@ -23,7 +24,7 @@ export default function HomePage() {
     itemListElement: poems.map((p) => ({
       '@type': 'ListItem',
       position: p.id,
-      url: `/poems/${p.slug}/`,
+      url: absoluteUrl(`/poems/${p.slug}/`),
       name: `${p.kamiNoKu}（${p.author}・第${p.id}番）`,
     })),
   };

@@ -1,12 +1,11 @@
 import type { MetadataRoute } from 'next';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
-
-const BASE = 'https://hyakunin.howlrs.net';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: `${BASE}/sitemap.xml`,
+    sitemap: absoluteUrl('/sitemap.xml'),
   };
 }

@@ -2,106 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Poem } from '@/data/types';
-import { useVoice } from './VoiceProvider';
+import { useVoice, type Speaker } from './VoiceProvider';
 import { SpeakerToggle } from './SpeakerToggle';
 
+type Half = 'kami' | 'shimo';
 type PlayState = 'idle' | 'playing-kami' | 'playing-shimo' | 'playing-both';
 
 export function PoemReading({ poem }: { poem: Poem }) {
   const { speaker } = useVoice();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [state, setState] = useState<PlayState>('idle');
-  // 「両方再生」のシーケンスを追跡 (kami 再生終了→shimo 再生)
-  const [bothQueue, setBothQueue] = useState<'shimo' | null>(null);
-
-  // 離脱で再生停止
-  useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-    };
-  }, []);
-
-  // 話者切替時にAudio停止 (state は次の play でリセットされる)
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-    }
-  }, [speaker]);
-
-  function srcOf(half: 'kami' | 'shimo'): string {
-    return `/audio/poems/${poem.slug}-${speaker}-${half}.mp3`;
-  }
-
-  function play(half: 'kami' | 'shimo', mode: PlayState, onEnd?: () => void) {
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
-    const a = new Audio(srcOf(half));
-    audioRef.current = a;
-    setState(mode);
-    a.addEventListener('ended', () => {
-      if (audioRef.current === a) audioRef.current = null;
-      if (onEnd) onEnd();
-      else setState('idle');
-    });
-    a.addEventListener('error', () => {
-      if (audioRef.current === a) audioRef.current = null;
-      setState('idle');
-      console.warn('audio playback error', srcOf(half));
-    });
-    void a.play().catch(() => {
-      setState('idle');
-    });
-  }
-
-  function stop() {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
-    }
-    setState('idle');
-    setBothQueue(null);
-  }
-
-  function handleKami() {
-    if (state === 'playing-kami') {
-      stop();
-      return;
-    }
-    play('kami', 'playing-kami');
-  }
-
-  function handleShimo() {
-    if (state === 'playing-shimo') {
-      stop();
-      return;
-    }
-    play('shimo', 'playing-shimo');
-  }
-
-  function handleBoth() {
-    if (state === 'playing-both') {
-      stop();
-      return;
-    }
-    setBothQueue('shimo');
-    play('kami', 'playing-both', () => {
-      // 上の句が終わったら下の句
-      // この時点で停止/話者切替されてないか確認
-      if (audioRef.current !== null) return;
-      play('shimo', 'playing-both', () => {
-        setState('idle');
-        setBothQueue(null);
-      });
-    });
-  }
-
-  const playingIcon = '◼';
-  const playIcon = '▶';
 
   return (
     <section className="my-8 rounded-lg border border-koshoku/30 bg-washi p-4">
@@ -120,36 +28,94 @@ export function PoemReading({ poem }: { poem: Poem }) {
         </p>
       </div>
 
-      {/* 朗詠ボタン群 */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={handleKami}
-          className="inline-flex items-center gap-1 rounded-full border border-shu px-4 py-1.5 font-sans text-xs text-shu transition hover:bg-shu hover:text-washi"
-          aria-label={`上の句「${poem.kamiKana}」を再生`}
-        >
-          <span>{state === 'playing-kami' ? playingIcon : playIcon}</span>
-          <span>上の句</span>
-        </button>
-        <button
-          type="button"
-          onClick={handleShimo}
-          className="inline-flex items-center gap-1 rounded-full border border-shu px-4 py-1.5 font-sans text-xs text-shu transition hover:bg-shu hover:text-washi"
-          aria-label={`下の句「${poem.shimoKana}」を再生`}
-        >
-          <span>{state === 'playing-shimo' ? playingIcon : playIcon}</span>
-          <span>下の句</span>
-        </button>
-        <button
-          type="button"
-          onClick={handleBoth}
-          className="inline-flex items-center gap-1 rounded-full bg-shu px-4 py-1.5 font-sans text-xs text-washi transition hover:opacity-90"
-          aria-label="上の句と下の句を続けて再生"
-        >
-          <span>{state === 'playing-both' ? playingIcon : playIcon}</span>
-          <span>両方を続けて再生{state === 'playing-both' && bothQueue === 'shimo' ? '中' : ''}</span>
-        </button>
-      </div>
+      {/* 話者を切り替えたら作り直し、再生中の音声と表示を一緒に止める */}
+      <RecitationControls key={speaker} poem={poem} speaker={speaker} />
     </section>
+  );
+}
+
+function RecitationControls({ poem, speaker }: { poem: Poem; speaker: Speaker }) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [state, setState] = useState<PlayState>('idle');
+
+  // 離脱・話者切替で再生停止
+  useEffect(() => {
+    return () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  function play(half: Half, mode: PlayState, onEnd?: () => void) {
+    audioRef.current?.pause();
+    const src = `/audio/poems/${poem.slug}-${speaker}-${half}.mp3`;
+    const audio = new Audio(src);
+    audioRef.current = audio;
+    setState(mode);
+
+    // 止めた古い音声の終了・失敗が、いま再生中の表示を書き換えないようにする
+    const finish = (next?: () => void) => {
+      if (audioRef.current !== audio) return;
+      audioRef.current = null;
+      if (next) next();
+      else setState('idle');
+    };
+    audio.addEventListener('ended', () => finish(onEnd));
+    audio.addEventListener('error', () => {
+      console.warn('audio playback error', src);
+      finish();
+    });
+    void audio.play().catch(() => finish());
+  }
+
+  function stop() {
+    audioRef.current?.pause();
+    audioRef.current = null;
+    setState('idle');
+  }
+
+  function toggle(mode: Exclude<PlayState, 'idle'>) {
+    if (state === mode) {
+      stop();
+    } else if (mode === 'playing-both') {
+      play('kami', mode, () => play('shimo', mode));
+    } else {
+      play(mode === 'playing-kami' ? 'kami' : 'shimo', mode);
+    }
+  }
+
+  const icon = (mode: PlayState) => <span aria-hidden="true">{state === mode ? '◼' : '▶'}</span>;
+  const action = (mode: PlayState) => (state === mode ? '停止' : '再生');
+
+  return (
+    <div className="mt-4 flex flex-wrap gap-2">
+      <button
+        type="button"
+        onClick={() => toggle('playing-kami')}
+        className="inline-flex items-center gap-1 rounded-full border border-shu px-4 py-1.5 font-sans text-xs text-shu transition hover:bg-shu hover:text-washi"
+        aria-label={`上の句「${poem.kamiKana}」を${action('playing-kami')}`}
+      >
+        {icon('playing-kami')}
+        <span>上の句</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => toggle('playing-shimo')}
+        className="inline-flex items-center gap-1 rounded-full border border-shu px-4 py-1.5 font-sans text-xs text-shu transition hover:bg-shu hover:text-washi"
+        aria-label={`下の句「${poem.shimoKana}」を${action('playing-shimo')}`}
+      >
+        {icon('playing-shimo')}
+        <span>下の句</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => toggle('playing-both')}
+        className="inline-flex items-center gap-1 rounded-full bg-shu px-4 py-1.5 font-sans text-xs text-washi transition hover:opacity-90"
+        aria-label={`上の句と下の句を続けて${action('playing-both')}`}
+      >
+        {icon('playing-both')}
+        <span>両方を続けて再生{state === 'playing-both' ? '中' : ''}</span>
+      </button>
+    </div>
   );
 }

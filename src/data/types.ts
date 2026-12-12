@@ -41,6 +41,8 @@ export interface Poem {
   themes: Theme[];
   kimariJi: string;
   kimariGroup: KimariGroup;
+  /** 決まり字がかな表記だけでは分かりにくい歌の補足 */
+  kimariNote?: string;
   whoWhen: string;
   scene: string;
   meaning: string;

@@ -22,6 +22,19 @@ describe('poem search', () => {
     expect(searchPoems(entries, query)).toContain(expectedId);
   });
 
+  it.each([
+    ['no spaces', '秋の田のかりほの庵の', [1]],
+    ['across the upper and lower halves', '苫をあらみわが衣手は', [1]],
+    ['punctuation copied with the poem', '秋の田の、かりほの庵の', [1]],
+    ['katakana', 'チハヤブル', [17]],
+    ['half-width katakana', 'ﾁﾊﾔﾌﾞﾙ', [17]],
+    ['exact number only', '1', [1]],
+    ['number with counter', '第１７番', [17]],
+    ['number out of range', '101', []],
+  ])('handles %s', (_case, query, expected) => {
+    expect(searchPoems(entries, query)).toEqual(expected);
+  });
+
   it('returns all poems for an empty query and none for an unknown query', () => {
     expect(searchPoems(entries, '  ')).toHaveLength(100);
     expect(searchPoems(entries, '存在しない検索語')).toEqual([]);

@@ -125,6 +125,7 @@ function QuizRunner({
     setPickedId(null);
     setAnswers([]);
     setFinished(false);
+    setStorageMessage('');
   };
 
   const handlePick = (id: number) => {
@@ -272,7 +273,7 @@ function QuizRunner({
               <button
                 type="button"
                 onClick={() => handleReview(wrongPoems)}
-                className="rounded-full border border-shu bg-shu/10 px-6 py-2 font-sans text-shu transition hover:bg-shu hover:text-washi"
+                className="rounded-full border border-shu px-6 py-2 font-sans text-shu transition hover:bg-shu hover:text-washi"
               >
                 間違えた{wrongPoems.length}首を復習
               </button>
@@ -378,7 +379,7 @@ function QuizRunner({
           <p className="mt-2 font-sans text-sm text-koshoku">苦手札はありません</p>
         )}
         {storageMessage && (
-          <p className="sr-only" role="status" aria-live="polite">
+          <p className="mt-2 font-sans text-sm text-koshoku" role="status" aria-live="polite">
             {storageMessage}
           </p>
         )}
@@ -413,8 +414,8 @@ function QuizRunner({
             <span
               className={`inline-flex items-center rounded-full px-3 py-1 font-sans text-xs font-bold ${
                 current.mode === 'lower-from-upper'
-                  ? 'bg-shu/15 text-shu'
-                  : 'bg-koshoku/20 text-koshoku'
+                  ? 'border border-shu text-shu'
+                  : 'border border-koshoku text-koshoku'
               }`}
             >
               {current.mode === 'lower-from-upper' ? '上の句 → 下の句' : '下の句 → 上の句'}
@@ -463,7 +464,10 @@ function QuizRunner({
                   className={`flex w-full flex-col gap-1 rounded border px-4 py-3 text-left transition ${stateClasses}`}
                 >
                   <span className="font-klee">{getChoiceText(p)}</span>
-                  <small className="font-sans text-xs opacity-70" aria-hidden="true">
+                  <small
+                    className={`font-sans text-xs ${state === 'idle' ? 'text-koshoku' : ''}`}
+                    aria-hidden="true"
+                  >
                     {getChoiceKana(p)}
                   </small>
                 </button>

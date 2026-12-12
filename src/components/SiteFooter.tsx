@@ -33,7 +33,7 @@ export function SiteFooter() {
             GitHub
           </a>
         </nav>
-        <small className="mt-3 block text-xs opacity-70">
+        <small className="mt-3 block text-xs">
           © {yearRange} {SITE_OWNER}. All rights reserved.
         </small>
       </div>

@@ -788,6 +788,8 @@ export const POEMS: Poem[] = [
     themes: ['love', 'lament'],
     kimariJi: 'おうこ',
     kimariGroup: 'sanji',
+    kimariNote:
+      '「おう」は「おおえやま」「おおけなく」の「おお」と同じ音で始まるため、三字目の「こ」で決まります。',
     whoWhen: '平安中期、藤原朝忠。',
     scene: '会えない辛さの中で。',
     meaning: '逢うことが完全に絶えてしまうのなら、かえってあの人も自分も恨まずに済むだろうに。',

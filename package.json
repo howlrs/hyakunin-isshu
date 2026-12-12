@@ -4,15 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "postbuild": "node scripts/prune-export.mjs",
+    "build": "next build && node scripts/prune-export.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "format": "prettier --write .",
-    "deploy": "next build && wrangler pages deploy out --project-name=hyakunin-isshu --branch=main"
+    "deploy": "npm run build && npx wrangler@4 pages deploy out --project-name=hyakunin-isshu --branch=main"
   },
   "dependencies": {
     "next": "16.2.4",

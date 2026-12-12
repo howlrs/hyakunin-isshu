@@ -25,5 +25,6 @@ describe('WeakPoemToggle', () => {
     render(<WeakPoemToggle poemId={1} />);
     fireEvent.click(screen.getByRole('button'));
     expect(screen.getByRole('status').textContent).toContain('保存できませんでした');
+    expect(screen.getByRole('status').classList.contains('sr-only')).toBe(false);
   });
 });
