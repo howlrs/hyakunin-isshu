@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/hero.webp',
-        width: 1280,
-        height: 720,
+        width: 1376,
+        height: 768,
         alt: '百人一首暗記 — 情景を味わいながら覚える',
       },
     ],

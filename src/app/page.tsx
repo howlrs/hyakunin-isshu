@@ -33,13 +33,17 @@ export default function HomePage() {
     <main id="main-content" className="container mx-auto max-w-5xl px-4 py-8">
       <JsonLd data={itemList} />
       <header className="mb-8">
-        <Image
+        {/* 静的書き出しでは next/image が画像を縮小しないため、用意済みの幅から選ばせる */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/images/hero.webp"
+          srcSet="/images/hero-720.webp 720w, /images/hero-1080.webp 1080w, /images/hero.webp 1376w"
+          sizes="(min-width: 1024px) 992px, calc(100vw - 2rem)"
           alt="百人一首 — 四季を彩る絵巻"
-          width={1280}
-          height={720}
+          width={1376}
+          height={768}
+          fetchPriority="high"
           className="mb-6 h-auto w-full overflow-hidden rounded-lg"
-          priority
         />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

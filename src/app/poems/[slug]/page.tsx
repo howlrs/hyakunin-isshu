@@ -38,8 +38,8 @@ export async function generateMetadata({
       images: [
         {
           url: `/images/og/${poem.slug}.webp`,
-          width: 1280,
-          height: 720,
+          width: 1376,
+          height: 768,
           alt: `${poem.kamiNoKu} ${poem.shimoNoKu}（${poem.author}）`,
         },
       ],
