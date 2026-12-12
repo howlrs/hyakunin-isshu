@@ -1,5 +1,5 @@
 import nextConfig from 'eslint-config-next';
-import tseslint from '@typescript-eslint/eslint-plugin';
+import tseslint from 'typescript-eslint';
 
 const config = [
   {
@@ -8,7 +8,7 @@ const config = [
   ...nextConfig,
   {
     plugins: {
-      '@typescript-eslint': tseslint,
+      '@typescript-eslint': tseslint.plugin,
     },
     rules: {
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
