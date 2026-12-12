@@ -61,7 +61,7 @@ export const THEME_LABELS: Record<Theme, string> = {
 };
 
 export const ERA_LABELS: Record<Era, string> = {
-  'nara': '奈良時代',
+  'nara': '飛鳥・奈良時代',
   'heian-early': '平安初期',
   'heian-mid': '平安中期',
   'heian-late': '平安後期',
