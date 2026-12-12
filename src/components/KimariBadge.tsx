@@ -7,7 +7,6 @@ const STYLE_BY_GROUP: Record<KimariGroup, string> = {
   yonji: 'border border-koshoku text-sumi',
   goji: 'border border-koshoku text-sumi',
   rokuji: 'border border-koshoku text-sumi',
-  shichiji: 'border border-koshoku text-sumi',
 };
 
 export function KimariBadge({ group, kimariJi }: { group: KimariGroup; kimariJi: string }) {

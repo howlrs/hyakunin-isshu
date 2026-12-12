@@ -43,9 +43,7 @@ export default function HomePage() {
         />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-sumi md:text-4xl">
-              百人一首 100首
-            </h1>
+            <h1 className="font-serif text-3xl font-bold text-sumi md:text-4xl">百人一首 100首</h1>
             <p className="mt-2 font-sans text-koshoku">情景を味わいながら、100首を覚える</p>
           </div>
           <Link
@@ -63,7 +61,13 @@ export default function HomePage() {
         <PoemSearch entries={poems.map(createSearchEntry)} listId="poem-list" />
         <ul id="poem-list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {poems.map((poem) => (
-            <li key={poem.id} data-poem-id={poem.id}>
+            <li
+              key={poem.id}
+              data-poem-id={poem.id}
+              data-kimari={poem.kimariGroup}
+              data-theme={poem.themes.join(' ')}
+              data-era={poem.era}
+            >
               <Link
                 href={`/poems/${poem.slug}/`}
                 className="group block overflow-hidden rounded border border-koshoku/30 bg-washi transition hover:border-shu hover:shadow-md focus-visible:border-shu"

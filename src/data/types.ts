@@ -23,8 +23,7 @@ export type KimariGroup =
   | 'sanji'
   | 'yonji'
   | 'goji'
-  | 'rokuji'
-  | 'shichiji';
+  | 'rokuji';
 
 export type Source = 'docs/100.md' | 'public-domain';
 
@@ -77,5 +76,4 @@ export const KIMARI_LABELS: Record<KimariGroup, string> = {
   'yonji': '四字決まり',
   'goji': '五字決まり',
   'rokuji': '六字決まり',
-  'shichiji': '七字決まり',
 };

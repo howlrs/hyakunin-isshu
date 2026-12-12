@@ -51,7 +51,6 @@ describe('POEMS', () => {
       yonji: 4,
       goji: 5,
       rokuji: 6,
-      shichiji: 7,
     };
     for (const p of POEMS) {
       const expectedLen = lengthMap[p.kimariGroup];
