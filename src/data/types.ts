@@ -23,8 +23,7 @@ export type KimariGroup =
   | 'sanji'
   | 'yonji'
   | 'goji'
-  | 'rokuji'
-  | 'shichiji';
+  | 'rokuji';
 
 export type Source = 'docs/100.md' | 'public-domain';
 
@@ -41,6 +40,8 @@ export interface Poem {
   themes: Theme[];
   kimariJi: string;
   kimariGroup: KimariGroup;
+  /** 決まり字がかな表記だけでは分かりにくい歌の補足 */
+  kimariNote?: string;
   whoWhen: string;
   scene: string;
   meaning: string;
@@ -61,7 +62,7 @@ export const THEME_LABELS: Record<Theme, string> = {
 };
 
 export const ERA_LABELS: Record<Era, string> = {
-  'nara': '奈良時代',
+  'nara': '飛鳥・奈良時代',
   'heian-early': '平安初期',
   'heian-mid': '平安中期',
   'heian-late': '平安後期',
@@ -75,5 +76,4 @@ export const KIMARI_LABELS: Record<KimariGroup, string> = {
   'yonji': '四字決まり',
   'goji': '五字決まり',
   'rokuji': '六字決まり',
-  'shichiji': '七字決まり',
 };

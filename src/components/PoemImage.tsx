@@ -7,8 +7,8 @@ export function PoemImage({ poem }: { poem: Poem }) {
       <Image
         src={`/images/poems/${poem.slug}.webp`}
         alt={`${poem.kamiNoKu} ${poem.shimoNoKu}（${poem.author}）の情景`}
-        width={1280}
-        height={720}
+        width={1408}
+        height={768}
         className="h-auto w-full"
         priority={false}
       />

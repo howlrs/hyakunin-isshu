@@ -14,7 +14,9 @@ afterEach(() => {
 function addList() {
   const list = document.createElement('ul');
   list.id = 'test-list';
-  list.innerHTML = '<li data-poem-id="1">一首目</li><li data-poem-id="2">二首目</li>';
+  list.innerHTML =
+    '<li data-poem-id="1" data-kimari="sanji" data-theme="season-autumn nature" data-era="nara">一首目</li>' +
+    '<li data-poem-id="2" data-kimari="sanji" data-theme="season-summer nature" data-era="nara">二首目</li>';
   document.body.append(list);
   return list;
 }
@@ -45,5 +47,26 @@ describe('PoemSearch', () => {
 
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '該当なし' } });
     expect(screen.getByRole('status').textContent).toBe('該当する歌はありません');
+  });
+
+  it('combines the search text and categories, and clears them together', () => {
+    const list = addList();
+    const visible = () => [...list.children].map((item) => !(item as HTMLElement).hidden);
+    render(<PoemSearch entries={entries} listId="test-list" />);
+    expect(screen.getByRole('status').textContent).toBe('2首を表示しています');
+
+    const theme = screen.getByRole('combobox', { name: 'テーマ' });
+    fireEvent.change(theme, { target: { value: 'nature' } });
+    expect(visible()).toEqual([true, true]);
+    fireEvent.change(theme, { target: { value: 'season-autumn' } });
+    expect(visible()).toEqual([true, false]);
+
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: '持統' } });
+    expect(visible()).toEqual([false, false]);
+    expect(screen.getByRole('status').textContent).toBe('該当する歌はありません');
+
+    fireEvent.click(screen.getByRole('button', { name: 'クリア' }));
+    expect(visible()).toEqual([true, true]);
+    expect((theme as HTMLSelectElement).value).toBe('');
   });
 });

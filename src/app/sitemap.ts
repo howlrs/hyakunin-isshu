@@ -1,19 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { getAllPoems } from '@/lib/poems';
+import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-const BASE = 'https://hyakunin.howlrs.net';
-
+// lastModified は付けない。ビルド時刻を入れると、内容が同じページまで毎回更新扱いになる。
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   return [
-    { url: `${BASE}/`, lastModified: now, changeFrequency: 'monthly', priority: 1.0 },
-    { url: `${BASE}/quiz/`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE}/about/`, lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
+    { url: absoluteUrl('/'), changeFrequency: 'monthly', priority: 1.0 },
+    { url: absoluteUrl('/quiz/'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: absoluteUrl('/about/'), changeFrequency: 'yearly', priority: 0.5 },
     ...getAllPoems().map((p) => ({
-      url: `${BASE}/poems/${p.slug}/`,
-      lastModified: now,
+      url: absoluteUrl(`/poems/${p.slug}/`),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

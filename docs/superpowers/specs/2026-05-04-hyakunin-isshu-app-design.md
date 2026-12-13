@@ -285,7 +285,7 @@ export function pickDistractors(correct: Poem, all: Poem[], count = 3): Poem[] {
 | 背景 | `#FAF6E9` | 和紙ベージュ |
 | 本文 | `#1F1B16` | 墨色 |
 | アクセント | `#C7402A` | 朱色 (決まり字バッジ・hover) |
-| サブ | `#8C6E3F` | 古色 (関連リンク罫線・サブテキスト) |
+| サブ | `#7F6336` | 古色 (関連リンク罫線・サブテキスト) |
 
 ### 5.2 タイポグラフィ
 

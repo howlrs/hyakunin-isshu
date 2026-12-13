@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllPoems, getPoemBySlug, getPoemById } from '@/lib/poems';
 import { getRelatedPoems } from '@/lib/relations';
+import { absoluteUrl } from '@/lib/site';
 import { ERA_LABELS, THEME_LABELS } from '@/data/types';
 import { PoemBody } from '@/components/PoemBody';
 import { PoemImage } from '@/components/PoemImage';
@@ -37,8 +38,8 @@ export async function generateMetadata({
       images: [
         {
           url: `/images/og/${poem.slug}.webp`,
-          width: 1280,
-          height: 720,
+          width: 1376,
+          height: 768,
           alt: `${poem.kamiNoKu} ${poem.shimoNoKu}（${poem.author}）`,
         },
       ],
@@ -62,10 +63,14 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
   const prevPoem = getPoemById(poem.id - 1);
   const nextPoem = getPoemById(poem.id + 1);
 
+  const pageUrl = absoluteUrl(`/poems/${poem.slug}/`);
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `${poem.kamiNoKu}(${poem.author}・第${poem.id}番)`,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: absoluteUrl(`/images/og/${poem.slug}.webp`),
     author: { '@type': 'Person', name: poem.author },
     inLanguage: 'ja',
     isPartOf: { '@type': 'CreativeWorkSeries', name: '百人一首' },
@@ -80,7 +85,8 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
       <JsonLd data={articleLd} />
 
       <nav className="mb-6 font-sans text-sm">
-        <Link href="/" className="text-koshoku hover:text-shu hover:underline">
+        {/* 一覧は100首分のデータと主画像を持つため、各ページからの先読みはしない */}
+        <Link href="/" prefetch={false} className="text-koshoku hover:text-shu hover:underline">
           ← 一覧へ戻る
         </Link>
       </nav>
@@ -114,6 +120,7 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
               </span>
             ))}
           </div>
+          {poem.kimariNote && <p className="font-sans text-sm text-koshoku">{poem.kimariNote}</p>}
         </header>
 
         <PoemBody poem={poem} />

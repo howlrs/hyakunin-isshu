@@ -8,7 +8,7 @@ const config: Config = {
         washi: '#FAF6E9',
         sumi: '#1F1B16',
         shu: '#C7402A',
-        koshoku: '#8C6E3F',
+        koshoku: '#7F6336',
       },
       fontFamily: {
         serif: ['"Yu Mincho"', '"Hiragino Mincho ProN"', '"Hiragino Mincho Pro"', 'serif'],

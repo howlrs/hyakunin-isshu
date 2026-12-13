@@ -51,13 +51,52 @@ describe('POEMS', () => {
       yonji: 4,
       goji: 5,
       rokuji: 6,
-      shichiji: 7,
     };
     for (const p of POEMS) {
       const expectedLen = lengthMap[p.kimariGroup];
       expect(p.kimariJi.length, `id=${p.id} kimariJi="${p.kimariJi}" group=${p.kimariGroup}`).toBe(
         expectedLen,
       );
+    }
+  });
+
+  it('kimariJi is the prefix of the upper reading', () => {
+    for (const p of POEMS) {
+      const kana = p.kamiKana.replace(/\s/g, '');
+      expect(kana.startsWith(p.kimariJi), `id=${p.id} kimariJi="${p.kimariJi}"`).toBe(true);
+    }
+  });
+
+  it('kimariJi is the shortest prefix that identifies the poem by sound', () => {
+    // 44番「おうことの」は「おおえ」「おおけ」と同じ音で始まるため、語頭の「おう」だけ「おお」に揃えて比べる。
+    const sounds = POEMS.map((p) => p.kamiKana.replace(/\s/g, '').replace(/^おう/, 'おお'));
+    POEMS.forEach((p, index) => {
+      const own = sounds[index];
+      const others = sounds.filter((_, i) => i !== index);
+      let length = 1;
+      while (others.some((other) => other.startsWith(own.slice(0, length)))) length += 1;
+      expect(p.kimariJi.length, `id=${p.id} kimariJi="${p.kimariJi}"`).toBe(length);
+    });
+  });
+
+  it('has the traditional number of poems for each kimariji length', () => {
+    const counts = [1, 2, 3, 4, 5, 6].map(
+      (length) => POEMS.filter((p) => p.kimariJi.length === length).length,
+    );
+    expect(counts).toEqual([7, 42, 37, 6, 2, 6]);
+  });
+
+  it('does not contradict the era written in the description', () => {
+    const eraWords = {
+      nara: /飛鳥|奈良/,
+      'heian-early': /平安(初期|前期)/,
+      'heian-mid': /平安中期/,
+      'heian-late': /平安(後期|末期)/,
+      kamakura: /鎌倉/,
+    };
+    for (const p of POEMS) {
+      const mentionsEra = Object.values(eraWords).some((word) => word.test(p.whoWhen));
+      if (mentionsEra) expect(p.whoWhen, `id=${p.id} era=${p.era}`).toMatch(eraWords[p.era]);
     }
   });
 });

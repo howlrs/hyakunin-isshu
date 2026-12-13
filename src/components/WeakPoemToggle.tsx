@@ -17,14 +17,17 @@ export function WeakPoemToggle({ poemId }: { poemId: number }) {
   );
   const saved = parseWeakPoems(raw).poemIds.includes(poemId);
   const [message, setMessage] = useState('');
+  const [failed, setFailed] = useState(false);
 
   const toggle = () => {
     try {
       writeWeakPoems((ids) =>
         ids.includes(poemId) ? ids.filter((id) => id !== poemId) : [...ids, poemId],
       );
+      setFailed(false);
       setMessage(saved ? '苦手札から外しました' : '苦手札に追加しました');
     } catch {
+      setFailed(true);
       setMessage('苦手札を保存できませんでした。通常の閲覧は続けられます。');
     }
   };
@@ -40,7 +43,12 @@ export function WeakPoemToggle({ poemId }: { poemId: number }) {
       >
         {saved ? '✓ 苦手札から外す' : '＋ 苦手札に追加'}
       </button>
-      <p className="sr-only" role="status" aria-live="polite">
+      {/* 成功はボタンの表示で分かるため、失敗だけ目に見える形で出す */}
+      <p
+        className={failed ? 'mt-2 font-sans text-sm text-shu' : 'sr-only'}
+        role="status"
+        aria-live="polite"
+      >
         {message}
       </p>
     </div>

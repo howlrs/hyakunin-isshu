@@ -5,11 +5,12 @@ import { JsonLd } from '@/components/JsonLd';
 import { KimariBadge } from '@/components/KimariBadge';
 import { PoemSearch } from '@/components/PoemSearch';
 import { createSearchEntry } from '@/lib/search';
+import { absoluteUrl } from '@/lib/site';
 
 export const metadata = {
   title: '百人一首 100首 一覧',
   description:
-    '百人一首100首を、情景を味わいながら覚えるためのWebアプリ。番号順・決まり字・作者・テーマ・時代で並び替えできます。',
+    '百人一首100首を、情景を味わいながら覚えるためのWebアプリ。歌の背景や意味、朗詠、クイズを通して学べます。',
   alternates: { canonical: '/' },
 };
 
@@ -23,7 +24,7 @@ export default function HomePage() {
     itemListElement: poems.map((p) => ({
       '@type': 'ListItem',
       position: p.id,
-      url: `/poems/${p.slug}/`,
+      url: absoluteUrl(`/poems/${p.slug}/`),
       name: `${p.kamiNoKu}（${p.author}・第${p.id}番）`,
     })),
   };
@@ -32,19 +33,21 @@ export default function HomePage() {
     <main id="main-content" className="container mx-auto max-w-5xl px-4 py-8">
       <JsonLd data={itemList} />
       <header className="mb-8">
-        <Image
+        {/* 静的書き出しでは next/image が画像を縮小しないため、用意済みの幅から選ばせる */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/images/hero.webp"
+          srcSet="/images/hero-720.webp 720w, /images/hero-1080.webp 1080w, /images/hero.webp 1376w"
+          sizes="(min-width: 1024px) 992px, calc(100vw - 2rem)"
           alt="百人一首 — 四季を彩る絵巻"
-          width={1280}
-          height={720}
+          width={1376}
+          height={768}
+          fetchPriority="high"
           className="mb-6 h-auto w-full overflow-hidden rounded-lg"
-          priority
         />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl font-bold text-sumi md:text-4xl">
-              百人一首 100首
-            </h1>
+            <h1 className="font-serif text-3xl font-bold text-sumi md:text-4xl">百人一首 100首</h1>
             <p className="mt-2 font-sans text-koshoku">情景を味わいながら、100首を覚える</p>
           </div>
           <Link
@@ -62,7 +65,13 @@ export default function HomePage() {
         <PoemSearch entries={poems.map(createSearchEntry)} listId="poem-list" />
         <ul id="poem-list" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {poems.map((poem) => (
-            <li key={poem.id} data-poem-id={poem.id}>
+            <li
+              key={poem.id}
+              data-poem-id={poem.id}
+              data-kimari={poem.kimariGroup}
+              data-theme={poem.themes.join(' ')}
+              data-era={poem.era}
+            >
               <Link
                 href={`/poems/${poem.slug}/`}
                 className="group block overflow-hidden rounded border border-koshoku/30 bg-washi transition hover:border-shu hover:shadow-md focus-visible:border-shu"
