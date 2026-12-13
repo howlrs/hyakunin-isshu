@@ -29,6 +29,24 @@
 - `src/data/` — 100首のデータと型定義
 - `src/lib/` — クイズ・関連句ロジック
 
+## 開発と公開
+
+```bash
+npm ci
+npm run dev        # 開発サーバー
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+Cloudflare Pages とは Git 連携していないため、`main` へのマージだけでは公開されません。`npm run deploy` は手元の作業ツリーをそのまま本番へ出すので、次の順で行います。
+
+1. `git switch main && git pull --ff-only` を実行し、`git status` に未コミットの変更がないことを確認する
+2. `npm ci && npm run build` の後、`npx wrangler@4 pages deploy out --project-name=hyakunin-isshu --branch=preview` でプレビューを確認する
+3. `npm run deploy` で本番へ公開する
+
+問題があれば、Cloudflare の Pages 画面で一つ前のデプロイへロールバックします。
+
+`/images/*` は1年間キャッシュされます（`public/_headers`）。画像を差し替えるときはファイル名を変えてください。
+
 ## 出典
 
 - `docs/100.md` 由来の解説（独自表現）

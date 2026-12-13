@@ -78,6 +78,24 @@ describe('QuizSession', () => {
     confirm.mockRestore();
     localStorage.clear();
   });
+
+  it('shows the result of clearing weak poems to sighted users too', async () => {
+    window.history.replaceState({}, '', '/quiz/');
+    localStorage.setItem(
+      'hyakunin-isshu:weak-poems:v1',
+      JSON.stringify({ version: 1, poemIds: [1] }),
+    );
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    render(<QuizSession allPoems={POEMS} random={() => 0} />);
+
+    await screen.findByText('苦手札: 1首');
+    fireEvent.click(screen.getByRole('button', { name: '苦手札を全件クリア' }));
+    const message = screen.getByText('苦手札をすべて消去しました');
+    expect(message.closest('.sr-only')).toBeNull();
+    confirm.mockRestore();
+    localStorage.clear();
+  });
+
   it('shows wrong answers and starts a quiz containing only those poems', async () => {
     render(<QuizSession allPoems={POEMS.slice(0, 4)} random={() => 0} />);
 

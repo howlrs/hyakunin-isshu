@@ -60,12 +60,31 @@ describe('PoemReading', () => {
     expect(button(/下の句「.*を再生/)).toBeTruthy();
   });
 
+  it('ignores a late error from audio that was replaced, but reports the current one', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    fireEvent.click(button(/上の句「.*を再生/));
+    fireEvent.click(button(/下の句「.*を再生/));
+    act(() => void FakeAudio.created[0].dispatchEvent(new Event('error')));
+    expect(button(/下の句「.*を停止/)).toBeTruthy();
+
+    act(() => void FakeAudio.created[1].dispatchEvent(new Event('error')));
+    expect(button(/下の句「.*を再生/)).toBeTruthy();
+    warn.mockRestore();
+  });
+
+  it('pauses the audio when the playing button is pressed again', () => {
+    fireEvent.click(button(/上の句「.*を再生/));
+    fireEvent.click(button(/上の句「.*を停止/));
+    expect(FakeAudio.created[0].pause).toHaveBeenCalled();
+    expect(button(/上の句「.*を再生/)).toBeTruthy();
+  });
+
   it('plays the lower half after the upper half and then returns to idle', () => {
     fireEvent.click(button(/続けて再生/));
     act(() => void FakeAudio.created[0].dispatchEvent(new Event('ended')));
     expect(FakeAudio.created[1].src).toContain('-shimo.mp3');
-    expect(button(/続けて停止/)).toBeTruthy();
+    expect(button(/続けて再生中、押すと停止/)).toBeTruthy();
     act(() => void FakeAudio.created[1].dispatchEvent(new Event('ended')));
-    expect(button(/続けて再生/)).toBeTruthy();
+    expect(button(/続けて再生$/)).toBeTruthy();
   });
 });

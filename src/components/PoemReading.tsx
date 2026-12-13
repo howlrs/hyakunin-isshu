@@ -111,7 +111,7 @@ function RecitationControls({ poem, speaker }: { poem: Poem; speaker: Speaker })
         type="button"
         onClick={() => toggle('playing-both')}
         className="inline-flex items-center gap-1 rounded-full bg-shu px-4 py-1.5 font-sans text-xs text-washi transition hover:opacity-90"
-        aria-label={`上の句と下の句を続けて${action('playing-both')}`}
+        aria-label={`両方を続けて再生${state === 'playing-both' ? '中、押すと停止' : ''}`}
       >
         {icon('playing-both')}
         <span>両方を続けて再生{state === 'playing-both' ? '中' : ''}</span>

@@ -1709,7 +1709,7 @@ export const POEMS: Poem[] = [
     kimariJi: 'おおけ',
     kimariGroup: 'sanji',
     whoWhen: '鎌倉初期、慈円。比叡山の天台座主。',
-    scene: '比叡山に立ち、浮世の人々を見下ろす僧の姿。',
+    scene: '比叡山に立ち、うき世の人々を見下ろす僧の姿。',
     meaning: '身の程もわきまえず、苦しむ世の人々の上に覆いかける。私が修行する比叡山で、僧衣の墨染の袖を。',
     source: 'docs/100.md',
   },

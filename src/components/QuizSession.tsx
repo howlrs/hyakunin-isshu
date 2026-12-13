@@ -482,7 +482,7 @@ function QuizRunner({
           <div className="space-y-3">
             <p className="font-sans text-sm text-koshoku" role="status" aria-live="polite">
               {isCorrect ? '🌸 正解' : '✗ 不正解'} — 正解は「{getChoiceText(current.poem)}」です —
-              <Link href={`/poems/${current.poem.slug}/`} className="ml-2 text-shu hover:underline">
+              <Link href={`/poems/${current.poem.slug}/`} className="ml-2 text-shu underline">
                 第{current.poem.id}番（{current.poem.author}）の解説を見る →
               </Link>
             </p>
