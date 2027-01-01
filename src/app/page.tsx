@@ -4,6 +4,7 @@ import { getAllPoems } from '@/lib/poems';
 import { JsonLd } from '@/components/JsonLd';
 import { KimariBadge } from '@/components/KimariBadge';
 import { PoemSearch } from '@/components/PoemSearch';
+import { GuideLinks } from '@/components/GuideLinks';
 import { createSearchEntry } from '@/lib/search';
 import { absoluteUrl } from '@/lib/site';
 
@@ -101,6 +102,7 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+      <GuideLinks />
     </main>
   );
 }
