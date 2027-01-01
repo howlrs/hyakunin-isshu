@@ -16,4 +16,17 @@ describe('HomePage', () => {
     expect(expected).toBeGreaterThan(0);
     expect(container.querySelectorAll('[data-poem-id]:not([hidden])')).toHaveLength(expected);
   });
+
+  it('links to the five reading articles below the list', () => {
+    render(<HomePage />);
+    const nav = screen.getByRole('navigation', { name: '百人一首の読みもの' });
+    const hrefs = [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+
+    expect(hrefs).toEqual(
+      ['kimariji', 'old-kana', 'poets-timeline', 'seasons', 'love-poems'].map(
+        (slug) => `https://howlrs.net/articles/hyakunin-isshu-${slug}`,
+      ),
+    );
+    expect(nav.querySelector('a[rel]')).toBeNull();
+  });
 });

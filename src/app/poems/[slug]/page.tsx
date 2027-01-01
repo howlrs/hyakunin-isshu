@@ -11,6 +11,7 @@ import { PoemNavigation } from '@/components/PoemNavigation';
 import { PoemReading } from '@/components/PoemReading';
 import { KimariBadge } from '@/components/KimariBadge';
 import { RelatedPoemsSection } from '@/components/RelatedPoemsSection';
+import { GuideLinks } from '@/components/GuideLinks';
 import { JsonLd } from '@/components/JsonLd';
 import { WeakPoemToggle } from '@/components/WeakPoemToggle';
 
@@ -159,6 +160,8 @@ export default async function PoemPage({ params }: { params: Promise<{ slug: str
 
         <RelatedPoemsSection related={related} target={poem} />
       </article>
+
+      <GuideLinks />
     </main>
   );
 }
